@@ -1,9 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Volo.Abp.EntityFrameworkCore;
-using Volo.Abp.EntityFrameworkCore.Modeling;
+﻿using Microsoft.Build.Tasks.Deployment.Bootstrapper;
+using Microsoft.EntityFrameworkCore;
+using ModularCrm.Catalog.Data;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
 using Volo.Abp.BlobStoring.Database.EntityFrameworkCore;
+using Volo.Abp.DependencyInjection;
+using Volo.Abp.EntityFrameworkCore;
+using Volo.Abp.EntityFrameworkCore.Modeling;
 using Volo.Abp.FeatureManagement.EntityFrameworkCore;
 using Volo.Abp.Identity.EntityFrameworkCore;
 using Volo.Abp.OpenIddict.EntityFrameworkCore;
@@ -13,9 +16,13 @@ using Volo.Abp.TenantManagement.EntityFrameworkCore;
 
 namespace ModularCrm.Data;
 
-public class ModularCrmDbContext : AbpDbContext<ModularCrmDbContext>
+[ReplaceDbContext(typeof(ICatalogDbContext))]
+public class ModularCrmDbContext : 
+    AbpDbContext<ModularCrmDbContext>,
+    ICatalogDbContext //NEW: IMPLEMENT THE INTERFACE
 {
-    
+    public DbSet<Product> Products { get; set; } //NEW: ADD DBSET PROPERTY
+
     public const string DbTablePrefix = "App";
     public const string DbSchema = null;
 
@@ -27,6 +34,8 @@ public class ModularCrmDbContext : AbpDbContext<ModularCrmDbContext>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.ConfigureCatalog();
 
         /* Include modules to your migration db context */
 
