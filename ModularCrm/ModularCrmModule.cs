@@ -1,3 +1,6 @@
+using ModularCrm.Catalog.Tests;
+using ModularCrm.Catalog.Web;
+using ModularCrm.Catalog;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Extensions.DependencyInjection;
@@ -123,6 +126,12 @@ namespace ModularCrm;
     typeof(AbpBackgroundJobsEntityFrameworkCoreModule),
     typeof(BlobStoringDatabaseEntityFrameworkCoreModule),
     typeof(AbpEntityFrameworkCoreSqlServerModule)
+)]
+[DependsOn(
+    typeof(CatalogTestsModule),
+    typeof(CatalogContractsModule),
+    typeof(CatalogWebModule),
+    typeof(CatalogModule)
 )]
 public class ModularCrmModule : AbpModule
 {

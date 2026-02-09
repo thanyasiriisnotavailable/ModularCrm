@@ -40,6 +40,9 @@
       "version": "10.0.2",
       "isInstalled": true,
       "creationTime": "02/09/2026 10:44:20 +00:00"
+    },
+    "ModularCrm.Catalog": {
+      "path": "modules/modularcrm.catalog/ModularCrm.Catalog.abpmdl"
     }
   },
   "packages": {
