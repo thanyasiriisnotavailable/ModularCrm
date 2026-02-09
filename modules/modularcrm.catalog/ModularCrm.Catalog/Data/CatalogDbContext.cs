@@ -10,6 +10,7 @@ public class CatalogDbContext : AbpDbContext<CatalogDbContext>, ICatalogDbContex
     /* Add DbSet for each Aggregate Root here. Example:
      * public DbSet<Question> Questions { get; set; }
      */
+    public DbSet<Product> Products { get; set; }
 
     public CatalogDbContext(DbContextOptions<CatalogDbContext> options)
         : base(options)
