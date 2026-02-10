@@ -10,6 +10,7 @@ public class OrderingDbContext : AbpDbContext<OrderingDbContext>, IOrderingDbCon
     /* Add DbSet for each Aggregate Root here. Example:
      * public DbSet<Question> Questions { get; set; }
      */
+    public DbSet<Order> Orders { get; set; }
 
     public OrderingDbContext(DbContextOptions<OrderingDbContext> options)
         : base(options)

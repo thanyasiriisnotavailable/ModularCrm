@@ -131,6 +131,7 @@ namespace ModularCrm;
     typeof(AbpEntityFrameworkCoreSqlServerModule)
 )]
 [DependsOn(
+    typeof(OrderingContractsModule),
     typeof(OrderingModule),
     typeof(OrderingWebModule),
     typeof(CatalogTestsModule),

@@ -1,4 +1,5 @@
 ﻿using ModularCrm.Catalog.Data;
+using ModularCrm.Ordering.Data;
 using Microsoft.EntityFrameworkCore;
 using Volo.Abp.EntityFrameworkCore;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
@@ -12,15 +13,19 @@ using Volo.Abp.SettingManagement.EntityFrameworkCore;
 using Volo.Abp.TenantManagement.EntityFrameworkCore;
 using Volo.Abp.DependencyInjection;
 using ModularCrm.Catalog;
+using ModularCrm.Ordering;
 
 namespace ModularCrm.Data;
 
+[ReplaceDbContext(typeof(IOrderingDbContext))]
 [ReplaceDbContext(typeof(ICatalogDbContext))]
 public class ModularCrmDbContext : 
     AbpDbContext<ModularCrmDbContext>,
-    ICatalogDbContext //NEW: IMPLEMENT THE INTERFACE
+    ICatalogDbContext, //NEW: IMPLEMENT THE INTERFACE
+    IOrderingDbContext
 {
     public DbSet<Product> Products { get; set; } //NEW: ADD DBSET PROPERTY
+    public DbSet<Order> Orders { get; set; }
 
     public const string DbTablePrefix = "App";
     public const string DbSchema = null;
@@ -35,6 +40,7 @@ public class ModularCrmDbContext :
         base.OnModelCreating(builder);
 
         builder.ConfigureCatalog();
+        builder.ConfigureOrdering();
 
         /* Include modules to your migration db context */
 

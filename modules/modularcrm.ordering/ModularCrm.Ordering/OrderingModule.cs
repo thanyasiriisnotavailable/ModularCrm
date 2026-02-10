@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using ModularCrm.Ordering.Web;
+using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp.Mapperly;
 using Volo.Abp.Modularity;
 using Volo.Abp.Application;
@@ -9,6 +10,7 @@ using Volo.Abp.AspNetCore.Mvc;
 namespace ModularCrm.Ordering;
 
 [DependsOn(
+    typeof(OrderingWebModule),
     typeof(OrderingContractsModule),
     typeof(AbpDddApplicationModule),
     typeof(AbpMapperlyModule),
@@ -36,6 +38,14 @@ public class OrderingModule : AbpModule
             /* Add custom repositories here. Example:
              * options.AddRepository<Question, EfCoreQuestionRepository>();
              */
+        });
+
+        Configure<AbpAspNetCoreMvcOptions>(options =>
+        {
+            options.ConventionalControllers.Create(typeof(OrderingModule).Assembly, settings =>
+            {
+                settings.RootPath = "ordering";
+            });
         });
     }
 }

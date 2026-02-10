@@ -23,6 +23,7 @@
     <ProjectReference Include="../modules/modularcrm.catalog/ModularCrm.Catalog.Tests/ModularCrm.Catalog.Tests.csproj" />
     <ProjectReference Include="../modules/modularcrm.ordering/ModularCrm.Ordering.Web/ModularCrm.Ordering.Web.csproj" />
     <ProjectReference Include="../modules/modularcrm.ordering/ModularCrm.Ordering/ModularCrm.Ordering.csproj" />
+    <ProjectReference Include="../modules/modularcrm.ordering/ModularCrm.Ordering.Contracts/ModularCrm.Ordering.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="10.0.2" />
