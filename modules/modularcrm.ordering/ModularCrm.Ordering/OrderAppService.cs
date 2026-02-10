@@ -1,4 +1,5 @@
-﻿using ModularCrm.Ordering.Events;
+﻿using ModularCrm.Catalog.Integration;
+using ModularCrm.Ordering.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
