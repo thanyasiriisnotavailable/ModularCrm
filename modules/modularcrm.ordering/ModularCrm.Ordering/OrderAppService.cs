@@ -1,9 +1,10 @@
-﻿using System;
+﻿using ModularCrm.Ordering.Events;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
-using ModularCrm.Catalog.Integration;
-using System.Linq;
+using Volo.Abp.EventBus.Distributed;
 
 namespace ModularCrm.Ordering
 {
@@ -11,13 +12,16 @@ namespace ModularCrm.Ordering
     {
         private readonly IRepository<Order, Guid> _orderRepository;
         private readonly IProductIntegrationService _productIntegrationService;
+        private readonly IDistributedEventBus _distributedEventBus;
 
         public OrderAppService(
         IRepository<Order, Guid> orderRepository,
-        IProductIntegrationService productIntegrationService)
+        IProductIntegrationService productIntegrationService,
+        IDistributedEventBus distributedEventBus)
         {
             _orderRepository = orderRepository;
             _productIntegrationService = productIntegrationService;
+            _distributedEventBus = distributedEventBus;
         }
 
         public async Task<List<OrderDto>> GetListAsync()
@@ -42,6 +46,7 @@ namespace ModularCrm.Ordering
 
         public async Task CreateAsync(OrderCreationDto input)
         {
+            // Create a new Order entity
             var order = new Order
             {
                 CustomerName = input.CustomerName,
@@ -49,7 +54,16 @@ namespace ModularCrm.Ordering
                 State = OrderState.Placed
             };
 
+            // Save it to the database
             await _orderRepository.InsertAsync(order);
+
+            // Publish an event so other modules can be informed
+            await _distributedEventBus.PublishAsync(
+                new OrderPlacedEto
+                {
+                    ProductId = order.ProductId,
+                    CustomerName = order.CustomerName
+                });
         }
     }
 }
