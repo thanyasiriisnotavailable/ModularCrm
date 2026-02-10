@@ -1,3 +1,6 @@
+using ModularCrm.Ordering;
+using System.IO;
+using ModularCrm.Ordering.Web;
 using ModularCrm.Catalog.Tests;
 using ModularCrm.Catalog.Web;
 using ModularCrm.Catalog;
@@ -128,6 +131,8 @@ namespace ModularCrm;
     typeof(AbpEntityFrameworkCoreSqlServerModule)
 )]
 [DependsOn(
+    typeof(OrderingModule),
+    typeof(OrderingWebModule),
     typeof(CatalogTestsModule),
     typeof(CatalogContractsModule),
     typeof(CatalogWebModule),
@@ -317,6 +322,8 @@ public class ModularCrmModule : AbpModule
             if (hostingEnvironment.IsDevelopment())
             {
                 /* Using physical files in development, so we don't need to recompile on changes */
+                options.FileSets.ReplaceEmbeddedByPhysical<OrderingContractsModule>(Path.Combine(hostingEnvironment.ContentRootPath, string.Format("..{0}modules{0}modularcrm.ordering{0}ModularCrm.Ordering.Contracts", Path.DirectorySeparatorChar)));
+                options.FileSets.ReplaceEmbeddedByPhysical<OrderingWebModule>(Path.Combine(hostingEnvironment.ContentRootPath, string.Format("..{0}modules{0}modularcrm.ordering{0}ModularCrm.Ordering.Web", Path.DirectorySeparatorChar)));
                 options.FileSets.ReplaceEmbeddedByPhysical<ModularCrmModule>(hostingEnvironment.ContentRootPath);
             }
         });
