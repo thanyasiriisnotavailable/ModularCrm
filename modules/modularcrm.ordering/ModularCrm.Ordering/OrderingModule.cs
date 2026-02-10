@@ -1,3 +1,4 @@
+using ModularCrm.Catalog;
 using ModularCrm.Ordering.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp.Mapperly;
@@ -10,6 +11,7 @@ using Volo.Abp.AspNetCore.Mvc;
 namespace ModularCrm.Ordering;
 
 [DependsOn(
+    typeof(CatalogContractsModule),
     typeof(OrderingWebModule),
     typeof(OrderingContractsModule),
     typeof(AbpDddApplicationModule),
